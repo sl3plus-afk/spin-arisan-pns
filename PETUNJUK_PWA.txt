@@ -1,0 +1,22 @@
+SPIN ARISAN PNS — PWA
+
+ISI PAKET:
+- arisan1.html: Dashboard
+- peserta.html: Daftar dan penguncian peserta
+- spin.html: Roda undian
+- manifest.webmanifest: Identitas aplikasi untuk instalasi
+- service-worker.js: Cache/offline shell
+- icons/icon.svg: Ikon aplikasi
+- css/style.css dan js/database.js: kode pendukung
+
+PENTING:
+1. PWA tidak dapat dipasang dengan benar hanya dengan membuka file HTML melalui file://.
+2. Paket harus diunggah ke hosting yang menyediakan HTTPS.
+3. Setelah tersedia alamat HTTPS, buka alamat itu melalui Chrome Android.
+4. Pilih menu Chrome (tiga titik) > Install app / Tambahkan ke layar utama.
+5. Service worker membantu menyimpan file aplikasi agar halaman dapat dibuka saat koneksi terputus setelah pemuatan awal.
+6. Data peserta dan pemenang pada versi ini masih memakai localStorage browser. Data TIDAK otomatis tersinkron antar-HP dan tidak anti-manipulasi.
+7. Jangan gunakan untuk undian resmi multi-perangkat sebelum ada backend/server dan audit yang memadai.
+
+UJI LOKAL:
+Untuk uji di laptop, tetap dapat membuka arisan1.html seperti sebelumnya. Fitur instalasi PWA memerlukan hosting HTTPS atau localhost.

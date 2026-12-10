@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#102b49">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><title>Daftar Peserta | SPIN ARISAN PNS</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header class="top compact"><div><div class="eyebrow">PENGELOLAAN DATA</div><h1>DAFTAR PESERTA</h1><p>Persiapan dan penguncian peserta arisan</p></div><a class="back" href="arisan1.html">← Dashboard</a></header>
+<main class="container"><section class="panel"><div class="panel-head"><h2>Input Peserta</h2><span id="state" class="pill">BELUM DIKUNCI</span></div>
+<p class="muted">Masukkan satu nama per baris. Periksa seluruh nama sebelum daftar dikunci.</p>
+<textarea id="names" placeholder="Nama peserta 1&#10;Nama peserta 2&#10;Nama peserta 3"></textarea>
+<div class="actions"><button class="btn gold-btn" id="save">Simpan Daftar</button><button class="btn secondary" id="sample">Isi Contoh</button></div>
+<div class="stats mini"><div class="stat"><span>Jumlah peserta</span><b id="count">0</b></div><div class="stat"><span>Sudah menang</span><b id="won">0</b></div></div>
+<div class="actions"><button class="btn primary" id="lock">KUNCI PESERTA</button><button class="btn danger" id="newperiod">Buka Periode Baru</button></div>
+<p class="notice">Setelah dikunci, daftar tidak dapat diedit melalui halaman ini. Membuka periode baru menghapus hasil periode sebelumnya setelah konfirmasi.</p>
+</section><section class="panel"><h2>Daftar Peserta Aktif</h2><ol id="list" class="history"><li class="muted">Belum ada peserta.</li></ol></section></main>
+<footer>SPIN ARISAN PNS · Tahap persiapan</footer><script src="js/database.js"></script><script>
+const el=id=>document.getElementById(id);
+function render(){const s=SpinDB.read();el('names').value=s.allNames.join('\n');el('names').disabled=s.locked;el('state').textContent=s.locked?'TERKUNCI':'BELUM DIKUNCI';el('count').textContent=s.participants.length+s.winners.length;el('won').textContent=s.winners.length;el('save').disabled=s.locked;el('sample').disabled=s.locked;el('lock').disabled=s.locked||!s.allNames.length;const l=el('list');l.innerHTML='';if(!s.allNames.length)l.innerHTML='<li class="muted">Belum ada peserta.</li>';s.allNames.forEach(n=>{const li=document.createElement('li');const won=s.winners.some(w=>w.name===n);li.textContent=n+(won?' — SUDAH MENANG': ' — BELUM MENANG');l.appendChild(li);});}
+el('save').onclick=()=>{const names=el('names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const unique=[...new Set(names)];if(!unique.length)return alert('Masukkan minimal satu nama.');if(unique.length!==names.length)return alert('Ada nama kosong atau duplikat. Periksa kembali.');SpinDB.saveNames(unique);render();alert('Daftar tersimpan. Periksa kembali sebelum dikunci.');};
+el('sample').onclick=()=>{el('names').value=['Andi Pratama','Budi Santoso','Citra Lestari','Dewi Anggraini','Eko Saputra','Fitri Handayani','Gilang Permana','Hani Kusuma'].join('\n');};
+el('lock').onclick=()=>{if(confirm('Pastikan daftar sudah benar. Setelah dikunci, daftar tidak dapat diubah pada periode ini. Lanjutkan?')){SpinDB.lock();render();}};
+el('newperiod').onclick=()=>{const s=SpinDB.read();if(!s.locked&&!s.winners.length&&!s.allNames.length)return alert('Belum ada periode yang perlu direset.');if(confirm('PERINGATAN: Mulai periode baru akan menghapus data peserta dan riwayat periode ini dari browser. Lanjutkan?')){SpinDB.newPeriod();render();}};
+render();window.addEventListener('storage',render);
+</script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("PWA offline belum aktif:", err))); }</script>\n</body></html>

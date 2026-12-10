@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "SPIN ARISAN PNS",
+  "short_name": "SPIN ARISAN",
+  "description": "Aplikasi pelaksanaan undian arisan PNS",
+  "lang": "id-ID",
+  "start_url": "./arisan1.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf2f7",
+  "theme_color": "#102b49",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

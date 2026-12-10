@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#102b49">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>Dashboard | SPIN ARISAN PNS</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="top"><div><div class="eyebrow">POLRES SALATIGA</div><h1>SPIN ARISAN PNS</h1><p>Dashboard Pengelolaan Arisan</p></div><span class="version">VERSI 2.0 · PROTOTIPE</span></header>
+<main class="container">
+<section class="hero"><div><div class="eyebrow gold">PUSAT KENDALI ARISAN</div><h2>Selamat datang</h2><p>Kelola peserta, jalankan undian, dan pantau hasil dalam satu sistem.</p></div><div class="hero-mark">✦</div></section>
+<section class="stats">
+<div class="stat"><span>Total Peserta</span><b id="total">0</b></div><div class="stat"><span>Peserta Tersisa</span><b id="remaining">0</b></div><div class="stat"><span>Sudah Menang</span><b id="won">0</b></div><div class="stat"><span>Status Periode</span><b id="status">BELUM ADA</b></div>
+</section>
+<section class="grid">
+<a class="tile" href="peserta.html"><div class="tile-icon">♙</div><h3>Daftar Peserta</h3><p>Input, periksa, dan kunci daftar peserta sebelum undian.</p><span class="tile-link">Buka pengelolaan peserta →</span></a>
+<a class="tile" href="spin.html"><div class="tile-icon">◉</div><h3>Roda Spin</h3><p>Jalankan undian secara acak dari daftar peserta yang telah dikunci.</p><span class="tile-link">Buka roda undian →</span></a>
+</section>
+<section class="panel"><div class="panel-head"><h2>Riwayat Pemenang</h2><span class="subtle">Periode aktif</span></div><ol id="history" class="history"><li class="muted">Belum ada hasil undian.</li></ol></section>
+<p class="notice"><b>Catatan keamanan:</b> Ini prototipe lokal untuk uji alur. Data tersimpan pada browser/perangkat ini dan belum memiliki perlindungan server. Jangan gunakan untuk undian resmi sebelum backend online dan audit diaktifkan.</p>
+</main><footer>SPIN ARISAN PNS · Transparan · Tertib · Akuntabel</footer>
+<script src="js/database.js"></script><script>
+function render(){const s=SpinDB.read();$('total').textContent=s.participants.length+s.winners.length;$('remaining').textContent=s.participants.length;$('won').textContent=s.winners.length;$('status').textContent=s.locked?'TERKUNCI':(s.participants.length?'PERSIAPAN':'BELUM ADA');const h=document.getElementById('history');h.innerHTML='';if(!s.winners.length){h.innerHTML='<li class="muted">Belum ada hasil undian.</li>';return;}s.winners.forEach((w,i)=>{const li=document.createElement('li');li.textContent=`Putaran ${i+1} — ${w.name} · ${new Date(w.time).toLocaleString('id-ID')}`;h.appendChild(li);});}
+function $(id){return document.getElementById(id)}render();window.addEventListener('storage',render);
+</script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("PWA offline belum aktif:", err))); }</script>\n</body></html>
