@@ -1,4 +1,4 @@
-const CACHE_NAME = "spin-arisan-pns-v1";
+const CACHE_NAME = "spin-arisan-pns-v4";
 const APP_FILES = [
   "./",
   "./arisan1.html",
