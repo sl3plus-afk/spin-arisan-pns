@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#102b49"/>
+<circle cx="256" cy="256" r="188" fill="#183e63" stroke="#d8b65b" stroke-width="18"/>
+<path d="M256 256 L256 70 A186 186 0 0 1 417 163 Z" fill="#d8b65b"/>
+<path d="M256 256 L417 163 A186 186 0 0 1 417 349 Z" fill="#2d668c"/>
+<path d="M256 256 L417 349 A186 186 0 0 1 256 442 Z" fill="#e8c978"/>
+<path d="M256 256 L256 442 A186 186 0 0 1 95 349 Z" fill="#244b70"/>
+<path d="M256 256 L95 349 A186 186 0 0 1 95 163 Z" fill="#b88e3c"/>
+<path d="M256 256 L95 163 A186 186 0 0 1 256 70 Z" fill="#477b9f"/>
+<circle cx="256" cy="256" r="62" fill="#fff8df" stroke="#d8b65b" stroke-width="12"/>
+<text x="256" y="276" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="bold" fill="#102b49">PNS</text>
+<path d="M256 35 L230 83 H282 Z" fill="#f0d27b" stroke="#102b49" stroke-width="8"/>
+</svg>
